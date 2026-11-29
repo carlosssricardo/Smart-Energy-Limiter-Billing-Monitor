@@ -1,0 +1,26 @@
+# Smart Energy Limiter & Billing Monitor (Zybo Z7-10)
+
+Sistem pembatas daya listrik otomatis (*anti-jeglek*) berbasis FPGA **Digilent Zybo Z7-10 (Zynq-7000 SoC)** dengan mekanisme pemutusan beban prioritas rendah (*auto-shedding*), pencatatan riwayat gangguan pada *Block RAM* (BRAM), serta pemantauan tagihan listrik *real-time* melalui antarmuka UART pada prosesor ARM Cortex-A9.
+
+## Pembagian Tugas & Progres Tim
+
+| Peran | Anggota | Modul & File Tanggung Jawab | Status |
+| :--- | :--- | :--- | :---: |
+| **Datapath & Synthesis Lead** | Carlos Ricardo Dwi Syaputra | `.gitignore`, `README.md`, `hdl/power_decoder.vhd`, `hdl/standalone_top.vhd`, `constraints/Zybo-Z7-10-Master.xdc` | [x] Selesai |
+| **FSM & Protection Logic Lead** | Anggota 2 | `hdl/power_protection_fsm.vhd` | [ ] Proses |
+| **Memory & Top-Level Architect** | Anggota 3 | `hdl/trip_logger_bram.vhd`, `hdl/energy_limiter_top.vhd` | [ ] Proses |
+| **Simulation & Lab Verification Lead** | Anggota 4 | `sim/tb_energy_limiter.vhd`, `docs/waveforms/` | [ ] Proses |
+| **AXI IP & Vitis PS Lead** | Anggota 5 | `ip_repo/energy_monitor_ip_v1_0_S00_AXI.vhd`, `ps_app/main.c` | [ ] Proses |
+
+## Pemetaan Perangkat Keras (Zybo Z7-10)
+
+* **Slide Switch (`SW0–SW3`):** Simulasi beban listrik rumah tangga (`SW0` = 100 W, `SW1` = 300 W, `SW2` = 450 W, `SW3` = 900 W).
+* **Push Button (`BTN0` & `BTN1`):** `BTN0` untuk reset sistem setelah *trip*; `BTN1` untuk mengganti kapasitas batas MCB (`900 W` $\rightarrow$ `1300 W` $\rightarrow$ `2200 W`).
+* **LED Indikator (`LED0–LED3`):** Menampilkan status suplai daya aktual ke masing-masing perangkat.
+* **RGB LED (`LED6`):** Hijau (`Aman <80%`), Kuning (`Peringatan 80%–100%`), Merah Berkedip (`Masa Tenggang 3 Detik`), Merah Diam (`Auto-Shedding Aktif`).
+
+## Arsitektur Modul
+
+### 1. Datapath & Standalone Wrapper (`power_decoder.vhd`, `standalone_top.vhd`)
+* Menggunakan gaya pemodelan *Dataflow* (`when-else` dan `with-select`) untuk menjumlahkan daya aktif secara paralel dan membandingkannya terhadap ambang peringatan (~81,25% kapasitas MCB) serta batas *overload* (100%).
+* `standalone_top.vhd` berfungsi sebagai *top-level wrapper* untuk pengujian langsung pada board Zybo Z7-10 menggunakan *clock* onboard 125 MHz tanpa prosesor ARM.
