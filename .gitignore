@@ -1,0 +1,29 @@
+# Vivado generated files & directories
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.gen/
+*.jou
+*.log
+*.str
+*.xpr
+*.bit
+*.bin
+*.ltx
+*.xsa
+.Xil/
+
+# Vitis & SDK workspace artifacts
+.metadata/
+_ide/
+Debug/
+Release/
+*.elf
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
