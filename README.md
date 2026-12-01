@@ -7,7 +7,7 @@ Sistem pembatas daya listrik otomatis (*anti-jeglek*) berbasis FPGA **Digilent Z
 | Peran | Anggota | Modul & File Tanggung Jawab | Status |
 | :--- | :--- | :--- | :---: |
 | **Datapath & Synthesis Lead** | Carlos Ricardo Dwi Syaputra | `.gitignore`, `README.md`, `hdl/power_decoder.vhd`, `hdl/standalone_top.vhd`, `constraints/Zybo-Z7-10-Master.xdc` | [x] Selesai |
-| **FSM & Protection Logic Lead** | Anggota 2 | `hdl/power_protection_fsm.vhd` | [ ] Proses |
+| **FSM & Protection Logic Lead** | Anggota 2 | `hdl/power_protection_fsm.vhd` | [x] Selesai |
 | **Memory & Top-Level Architect** | Anggota 3 | `hdl/trip_logger_bram.vhd`, `hdl/energy_limiter_top.vhd` | [ ] Proses |
 | **Simulation & Lab Verification Lead** | Anggota 4 | `sim/tb_energy_limiter.vhd`, `docs/waveforms/` | [ ] Proses |
 | **AXI IP & Vitis PS Lead** | Anggota 5 | `ip_repo/energy_monitor_ip_v1_0_S00_AXI.vhd`, `ps_app/main.c` | [ ] Proses |
@@ -24,3 +24,8 @@ Sistem pembatas daya listrik otomatis (*anti-jeglek*) berbasis FPGA **Digilent Z
 ### 1. Datapath & Standalone Wrapper (`power_decoder.vhd`, `standalone_top.vhd`)
 * Menggunakan gaya pemodelan *Dataflow* (`when-else` dan `with-select`) untuk menjumlahkan daya aktif secara paralel dan membandingkannya terhadap ambang peringatan (~81,25% kapasitas MCB) serta batas *overload* (100%).
 * `standalone_top.vhd` berfungsi sebagai *top-level wrapper* untuk pengujian langsung pada board Zybo Z7-10 menggunakan *clock* onboard 125 MHz tanpa prosesor ARM.
+
+### 2. Kontrol Proteksi & Akumulator Energi (`power_protection_fsm.vhd`)
+* **Clock Divider:** Menurunkan frekuensi *clock* utama menjadi pulsa `tick_1hz` (1 detik) dan `blink_2hz` (kedip indikator peringatan).
+* **FSM 4-State:** Mengatur transisi antara `IDLE_NORMAL`, `WARNING_STATE`, `GRACE_PERIOD` (hitung mundur 3 detik sebelum pemutusan), dan `AUTO_SHEDDING` (memutus jalur beban berdaya besar `SW3` atau `SW2` secara otomatis).
+* **Akumulator Energi:** Menjumlahkan daya tersuplai setiap detik ke dalam register 32-bit dalam satuan *Watt-detik* (`Ws`).
