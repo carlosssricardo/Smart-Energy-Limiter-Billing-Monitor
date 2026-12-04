@@ -29,3 +29,13 @@ Sistem pembatas daya listrik otomatis (*anti-jeglek*) berbasis FPGA **Digilent Z
 * **Clock Divider:** Menurunkan frekuensi *clock* utama menjadi pulsa `tick_1hz` (1 detik) dan `blink_2hz` (kedip indikator peringatan).
 * **FSM 4-State:** Mengatur transisi antara `IDLE_NORMAL`, `WARNING_STATE`, `GRACE_PERIOD` (hitung mundur 3 detik sebelum pemutusan), dan `AUTO_SHEDDING` (memutus jalur beban berdaya besar `SW3` atau `SW2` secara otomatis).
 * **Akumulator Energi:** Menjumlahkan daya tersuplai setiap detik ke dalam register 32-bit dalam satuan *Watt-detik* (`Ws`).
+
+## Hasil Simulasi & Verifikasi
+
+Verifikasi dilakukan menggunakan `sim/tb_energy_limiter.vhd` pada Vivado Simulator selama `2.500 ns` (`CLK_FREQ_HZ = 20` untuk percepatan waktu simulasi):
+1. **Kondisi Aman (`sw = 0011`, 400 W):** `LED6` menyala hijau dan energi bertambah `400 Ws` per detik.
+2. **Kondisi Peringatan (`sw = 0111`, 850 W):** `LED6` berubah kuning saat daya melewati 80% batas MCB `900 W`.
+3. **Overload & Auto-Shedding (`sw = 1111`, 1.750 W):** Setelah masa tenggang 3 detik terlewati, `LED3` (900 W) diputus otomatis menjadi `led = 0111` dan data puncak tercatat ke BRAM (`0x06D6007F`).
+4. **Reset & Upgrade MCB:** Penekanan `BTN0` memulihkan sistem, dan `BTN1` menaikkan batas MCB menjadi `1.300 W`.
+
+![Waveform Simulasi](docs/waveforms/sim_2500ns.png)
