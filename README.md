@@ -30,6 +30,11 @@ Sistem pembatas daya listrik otomatis (*anti-jeglek*) berbasis FPGA **Digilent Z
 * **FSM 4-State:** Mengatur transisi antara `IDLE_NORMAL`, `WARNING_STATE`, `GRACE_PERIOD` (hitung mundur 3 detik sebelum pemutusan), dan `AUTO_SHEDDING` (memutus jalur beban berdaya besar `SW3` atau `SW2` secara otomatis).
 * **Akumulator Energi:** Menjumlahkan daya tersuplai setiap detik ke dalam register 32-bit dalam satuan *Watt-detik* (`Ws`).
 
+### 3. Pencatat Riwayat Gangguan & Integrator Sistem (`trip_logger_bram.vhd`, `energy_limiter_top.vhd`)
+* **Block RAM Logger:** Memori internal `32 x 32-bit` yang menyimpan daya puncak (`16-bit`), *timestamp* kejadian (`12-bit`), dan kombinasi *switch* pemicu (`4-bit`) setiap kali pulsa *trip* aktif.
+* **Top-Level Structural:** `energy_limiter_top.vhd` menghubungkan unit dekoder daya, FSM proteksi, dan BRAM logger serta dilengkapi *edge detector* pada `BTN1`.
+
+
 ## Hasil Simulasi & Verifikasi
 
 Verifikasi dilakukan menggunakan `sim/tb_energy_limiter.vhd` pada Vivado Simulator selama `2.500 ns` (`CLK_FREQ_HZ = 20` untuk percepatan waktu simulasi):
