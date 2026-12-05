@@ -1,0 +1,2 @@
+Hapus file ini. Salin scripts/system_bd.tcl ASLI (hasil write_bd_tcl dari project Vivado
+yang sudah berhasil) ke folder ini. Jangan diedit manual.
