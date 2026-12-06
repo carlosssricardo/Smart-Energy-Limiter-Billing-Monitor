@@ -8,7 +8,7 @@ Sistem pembatas daya listrik otomatis (*anti-jeglek*) berbasis FPGA **Digilent Z
 | :--- | :--- | :--- | :---: |
 | **Datapath & Synthesis Lead** | Carlos Ricardo Dwi Syaputra | `.gitignore`, `README.md`, `hdl/power_decoder.vhd`, `hdl/standalone_top.vhd`, `constraints/Zybo-Z7-10-Master.xdc` | [x] Selesai |
 | **FSM & Protection Logic Lead** | Anggota 2 | `hdl/power_protection_fsm.vhd` | [x] Selesai |
-| **Memory & Top-Level Architect** | Anggota 3 | `hdl/trip_logger_bram.vhd`, `hdl/energy_limiter_top.vhd` | [ ] Proses |
+| **Memory & Top-Level Architect** | Dayson Marshal Sitorus | `hdl/trip_logger_bram.vhd`, `hdl/energy_limiter_top.vhd` | [x] Proses |
 | **Simulation & Lab Verification Lead** | Anggota 4 | `sim/tb_energy_limiter.vhd`, `docs/waveforms/` | [ ] Proses |
 | **AXI IP & Vitis PS Lead** | Anggota 5 | `ip_repo/energy_monitor_ip_v1_0_S00_AXI.vhd`, `ps_app/main.c` | [ ] Proses |
 
