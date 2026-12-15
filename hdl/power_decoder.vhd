@@ -5,8 +5,8 @@ use IEEE.NUMERIC_STD.ALL;
 entity power_decoder is
     Port (
         sw            : in  STD_LOGIC_VECTOR(3 downto 0);
-        mcb_sel       : in  STD_LOGIC_VECTOR(1 downto 0); 
-        mcb_override  : in  STD_LOGIC;                    
+        mcb_sel       : in  STD_LOGIC_VECTOR(1 downto 0); -- "00":900W, "01":1300W, "10":2200W
+        mcb_override  : in  STD_LOGIC;                    -- '1' jika batas diatur dari PS (UART)
         mcb_ps_val    : in  UNSIGNED(15 downto 0);
         p_total       : out UNSIGNED(15 downto 0);
         mcb_limit_out : out UNSIGNED(15 downto 0);
