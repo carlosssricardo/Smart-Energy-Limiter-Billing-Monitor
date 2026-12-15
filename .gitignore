@@ -1,10 +1,12 @@
-# Vivado generated files & directories
+# Semua hasil build (project Vivado, XSA, workspace Vitis) dibuat ulang oleh scripts/
+build/
+
+# Vivado generated files & directories (jika project dibuka manual di luar build/)
 *.cache/
 *.hw/
 *.ip_user_files/
 *.runs/
 *.sim/
-*.srcs/
 *.gen/
 *.jou
 *.log
@@ -15,8 +17,9 @@
 *.ltx
 *.xsa
 .Xil/
+NA/
 
-# Vitis & SDK workspace artifacts
+# Vitis workspace artifacts
 .metadata/
 _ide/
 Debug/
