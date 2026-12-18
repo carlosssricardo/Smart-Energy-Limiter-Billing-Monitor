@@ -7,10 +7,21 @@ Sistem pembatas daya listrik otomatis (*anti-jeglek*) berbasis FPGA **Digilent Z
 | Peran | Anggota | Modul & File Tanggung Jawab | Status |
 | :--- | :--- | :--- | :---: |
 | **Datapath & Synthesis Lead** | Carlos Ricardo Dwi Syaputra | `.gitignore`, `README.md`, `hdl/power_decoder.vhd`, `hdl/standalone_top.vhd`, `constraints/Zybo-Z7-10-Master.xdc`, `constraints/zybo_ps_pl.xdc` | [x] Selesai |
-| **FSM & Protection Logic Lead** | Anggota 2 | `hdl/power_protection_fsm.vhd` | [x] Selesai |
+| **FSM & Protection Logic Lead** | Mifzal | `hdl/power_protection_fsm.vhd` | [x] Selesai |
 | **Memory & Top-Level Architect** | Dayson Marshal Sitorus | `hdl/trip_logger_bram.vhd`, `hdl/energy_limiter_top.vhd` | [x] Selesai |
-| **Simulation & Lab Verification Lead** | Anggota 4 | `sim/tb_energy_limiter.vhd`, `docs/waveform/`, `docs/hardware_test.md`, `scripts/run_on_board.tcl` | [x] Selesai |
-| **AXI IP & Vitis PS Lead** | Anggota 5 | `hdl/energy_monitor_axi.vhd`, `ps_app/main.c`, `ps_app/energy_monitor.h`, `scripts/system_bd.tcl`, `scripts/create_project.tcl`, `scripts/build_sw.py`, `scripts/build_app.py` | [x] Selesai |
+| **Simulation & Lab Verification Lead** | Razi | `sim/tb_energy_limiter.vhd`, `docs/waveform/`, `docs/hardware_test.md`, `scripts/run_on_board.tcl` | [x] Selesai |
+| **AXI IP & Vitis PS Lead** | Gerald | `hdl/energy_monitor_axi.vhd`, `ps_app/main.c`, `ps_app/energy_monitor.h`, `scripts/system_bd.tcl`, `scripts/create_project.tcl`, `scripts/build_sw.py`, `scripts/build_app.py` | [x] Selesai |
+
+## Dokumentasi
+
+| Dokumen | Isi |
+| :--- | :--- |
+| [`docs/modul_praktikum.md`](docs/modul_praktikum.md) | Pemetaan Modul Praktikum 1–10 ke file & baris kode, alur data antar-modul, pembagian tugas |
+| [`docs/implementation_report.md`](docs/implementation_report.md) | Utilisasi resource, timing (WNS/WHS), dan estimasi daya hasil implementasi PS+PL |
+| [`docs/hardware_test.md`](docs/hardware_test.md) | Log uji langsung di board Zybo Z7-10 (AXI, skenario proteksi, dashboard) |
+| [`docs/waveform/sim_2500ns.jpg`](docs/waveform/sim_2500ns.jpg) | Waveform simulasi testbench 2.500 ns |
+
+**Ringkasan implementasi (PS+PL):** 614 LUT (3,49%) · 659 FF (1,87%) · 1× RAMB18 · 0 DSP · WNS +2,318 ns @ 100 MHz · 1,534 W.
 
 ## Struktur Repositori
 

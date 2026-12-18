@@ -42,4 +42,4 @@ Hasil ini identik dengan skenario pada testbench `sim/tb_energy_limiter.vhd`.
 ```
 Dashboard diperbarui setiap 1 detik (15 frame berurutan terekam dalam 25 detik).
 
-> **TODO Anggota 4:** tambahkan tangkapan layar dashboard saat kondisi *overload* (riwayat log BRAM terisi) dan foto board (LED/RGB) ke `docs/`.
+> **TODO (Razi):** tambahkan tangkapan layar dashboard saat kondisi *overload* (riwayat log BRAM terisi) dan foto board (LED/RGB) ke `docs/`.
